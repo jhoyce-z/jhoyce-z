@@ -7,7 +7,7 @@
 ## 🌐 Conecta Conmigo
 
 <p>
-  <a href="https://github.com/Jsolar-dev"><img src="https://img.shields.io/badge/GitHub-Jsolar--dev-181717?style=for-the-badge&logo=github" /></a>
+  <a href="https://github.com/jhoyce-z"><img src="https://img.shields.io/badge/GitHub-jhoyce-z-181717?style=for-the-badge&logo=github" /></a>
   <a href="https://linkedin.com/"><img src="https://img.shields.io/badge/LinkedIn-Perfil_Profesional-0A66C2?style=for-the-badge&logo=linkedin" /></a>
   <a href="#"><img src="https://img.shields.io/badge/Portafolio-Sitio_Web-2EFF8F?style=for-the-badge&logo=vercel&logoColor=black" /></a>
 </p>
@@ -96,23 +96,23 @@ Repositorios estructurados con propósito técnico claro.
 
 ## 📦 Proyectos Full Stack
 
-- [`canchasgo`](https://github.com/Jsolar-dev/canchasgo) — **CanchasGo**: plataforma web integral para la gestión y reserva de espacios deportivos en tiempo real, con control de horarios y tarifas. *(Python, Django, MySQL, HTML/CSS)*
-- [`jmakit_project`](https://github.com/Jsolar-dev/arkit-system-pos) — **Arkit System (POS)**: sistema de punto de venta optimizado para control transaccional, facturación y reportes de inventarios. *(Django, JavaScript, CSS3, MySQL)*
-- [`sigsesa`](https://github.com/Jsolar-dev/sigsesa) — **SIGSESA**: sistema de gestión de inventarios y ventas. *(Python, Django, MySQL, HTML/CSS)*
-- [`sistema-informes-comunitarios`](https://github.com/Jsolar-dev/sistema-informes-comunitarios) — **Sistema de Informes Comunitarios**: aplicación para reportar incidencias locales. *(Django, MySQL, Bootstrap)*
+- [`canchasgo`](https://github.com/jhoyce-z/canchasgo) — **CanchasGo**: plataforma web integral para la gestión y reserva de espacios deportivos en tiempo real, con control de horarios y tarifas. *(Python, Django, MySQL, HTML/CSS)*
+- [`jmakit_project`](https://github.com/jhoyce-z/arkit-system-pos) — **Arkit System (POS)**: sistema de punto de venta optimizado para control transaccional, facturación y reportes de inventarios. *(Django, JavaScript, CSS3, MySQL)*
+- [`sigsesa`](https://github.com/jhoyce-z/sigsesa) — **SIGSESA**: sistema de gestión de inventarios y ventas. *(Python, Django, MySQL, HTML/CSS)*
+- [`sistema-informes-comunitarios`](https://github.com/jhoyce-z/sistema-informes-comunitarios) — **Sistema de Informes Comunitarios**: aplicación para reportar incidencias locales. *(Django, MySQL, Bootstrap)*
 
 ---
 
 ## 🧠 Práctica & Aprendizaje
 
-- [`practica-django-mysql`](https://github.com/Jsolar-dev/practica-django-mysql) — modelos, vistas y consultas
-- [`practica-js-dom`](https://github.com/Jsolar-dev/practica-js-dom) — manipulación del DOM y APIs
+- [`practica-django-mysql`](https://github.com/jhoyce-z/practica-django-mysql) — modelos, vistas y consultas
+- [`practica-js-dom`](https://github.com/jhoyce-z/practica-js-dom) — manipulación del DOM y APIs
 
 ---
 
 ## 🧩 Portafolio
 
-- [`mi-portafolio`](https://github.com/Jsolar-dev/mi-portafolio) — sitio personal en HTML5, CSS3 y JS puro
+- [`mi-portafolio`](https://github.com/jhoyce-z/mi-portafolio) — sitio personal en HTML5, CSS3 y JS puro
 
 > ⚠️ Actualiza los nombres/links de arriba con los de tus repos reales en GitHub.
 
@@ -228,7 +228,7 @@ También puedes utilizar la extensión **Live Server** de Visual Studio Code.
 # 📫 Contacto
 
 - 📧 Correo: <contactozky@gmail.com>
-- 🐙 GitHub: [github.com/Jsolar-dev](https://github.com/Jsolar-dev)
+- 🐙 GitHub: [github.com/jhoyce-z](https://github.com/jhoyce-z)
 - 🌍 Ubicación: Puquio, Perú 🇵🇪
 
 ---
