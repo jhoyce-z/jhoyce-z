@@ -46,3 +46,39 @@ button:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
+
+/* ==========================================
+   ESTILOS OPTIMIZADOS PARA CÁPSULAS DE CONTACTO (BADGES)
+   ========================================== */
+.connect-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Punto indicador de WhatsApp con brillo unificado */
+.dot-whatsapp {
+  background-color: #25D366; /* Verde oficial de WhatsApp */
+  box-shadow: 0 0 8px rgba(37, 211, 102, 0.8); /* Brillo neón balanceado */
+  display: inline-block;
+  width: 7px;  /* Tamaño estandarizado con los otros puntos */
+  height: 7px; 
+  border-radius: 50%;
+  margin-right: 8px; /* Separa el punto del texto de forma limpia */
+}
+
+/* Comportamiento hover unificado para el botón de WhatsApp */
+.connect-badge-whatsapp:hover {
+  border-color: #25D366 !important;
+  color: #25D366 !important;
+  background-color: rgba(37, 211, 102, 0.05) !important;
+  text-shadow: 0 0 5px rgba(37, 211, 102, 0.5);
+}
+
+/* Mantiene el hover general para el resto de tus redes */
+.connect-badge:hover {
+  border-color: #25D366 !important;
+  color: #25D366 !important;
+}

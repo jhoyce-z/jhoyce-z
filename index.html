@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juan Didy Solar Ccarhuas - Portafolio</title>
-    
-    <!-- Fonts -->
+    <title>Juan Didy Solar Ccarhuas — Portafolio</title>
+    <meta name="description" content="Portafolio de Juan Didy Solar Ccarhuas — Estudiante de Arquitectura TIC y Desarrollador Web Full Stack Junior. Especializado en Python, Django y MySQL.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -18,61 +17,122 @@
         theme: {
           extend: {
             fontFamily: {
-              display: ['Manrope', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
             },
             colors: {
-              primary: '#0df269',
-              'primary-hover': '#0bc254',
-              'background-dark': '#102217',
-              'background-card': '#162e21',
-              'background-light': '#f5f8f7',
+              primary: '#2eff8f',
+              'primary-hover': '#22d976',
+              signal: '#ffb454',
+              'background-dark': '#0a1712',
+              'background-card': '#11241b',
+              'background-elevated': '#16301f',
+              muted: '#7fa392',
             },
             animation: {
               'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
               'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'blink-dot': 'blinkDot 2s ease-in-out infinite',
             },
             keyframes: {
-              fadeInUp: {
-                '0%': { opacity: '0', transform: 'translateY(20px)' },
-                '100%': { opacity: '1', transform: 'translateY(0)' },
-              },
+              fadeInUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+              blinkDot: { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0.3' } },
             },
           },
         },
       };
     </script>
+
     <style>
-      /* Custom scrollbar */
+      body { font-family: 'Inter', sans-serif; }
+
       ::-webkit-scrollbar { width: 8px; }
-      ::-webkit-scrollbar-track { background: #102217; }
-      ::-webkit-scrollbar-thumb { background: #162e21; border-radius: 4px; }
-      ::-webkit-scrollbar-thumb:hover { background: #0df269; }
-      
+      ::-webkit-scrollbar-track { background: #0a1712; }
+      ::-webkit-scrollbar-thumb { background: #16301f; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #2eff8f; }
+
       .cursor-blink { animation: blink 1s step-end infinite; }
       @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-      /* Skill Card Interactive Flip Styles */
+      .nav-link { position: relative; padding-bottom: 4px; }
+      .nav-link::after {
+        content: ''; position: absolute; left: 50%; bottom: 0;
+        width: 0; height: 2px; background: #2eff8f;
+        transition: all 0.25s ease; transform: translateX(-50%);
+      }
+      .nav-link:hover::after { width: 100%; }
+
+      .trace-divider {
+        position: relative; height: 1px;
+        background: repeating-linear-gradient(90deg, #16301f 0, #16301f 6px, transparent 6px, transparent 12px);
+        margin: 0 auto; max-width: 1100px;
+      }
+      .trace-divider::before, .trace-divider::after {
+        content: ''; position: absolute; top: 50%;
+        width: 6px; height: 6px; background: #2eff8f;
+        border-radius: 50%; transform: translateY(-50%);
+        box-shadow: 0 0 8px rgba(46,255,143,0.6);
+      }
+      .trace-divider::before { left: 0; }
+      .trace-divider::after { right: 0; }
+
       .skill-card { transition: all 0.3s ease; }
       .skill-content { display: none; }
       .skill-card.active .skill-logo { display: none; }
       .skill-card.active .skill-content { display: block; animation: fadeIn 0.3s ease; }
       .toggle-btn { transition: transform 0.3s ease; }
       .skill-card.active .toggle-btn { transform: rotate(45deg); }
-      
+
       @keyframes fadeIn {
         from { opacity: 0; transform: translateY(10px); }
         to { opacity: 1; transform: translateY(0); }
       }
+
+      .circuit-bg {
+        background-image:
+          linear-gradient(rgba(46,255,143,0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(46,255,143,0.05) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+
+      /* Badges de conexión */
+      .connect-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+      .connect-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 8px 14px; border-radius: 999px;
+        background: #11241b; border: 1px solid rgba(46,255,143,0.2);
+        font-family: 'JetBrains Mono', monospace; font-size: 12px;
+        color: #e5e7eb; text-decoration: none;
+        transition: all 0.25s ease;
+      }
+      .connect-badge:hover {
+        border-color: #2eff8f; color: #2eff8f;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 16px rgba(46,255,143,0.2);
+      }
+      .connect-badge .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+      }
+      .dot-github { background: #fff; }
+      .dot-linkedin { background: #0A66C2; }
+      .dot-portfolio { background: #2eff8f; }
+      .dot-email { background: #ffb454; }
     </style>
+
+    <!-- 🔌 Módulos de mejoras (no toques, están separados) -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body class="bg-background-dark text-gray-200 font-display selection:bg-primary selection:text-background-dark relative overflow-x-hidden">
+<body class="bg-background-dark text-gray-200 font-body selection:bg-primary selection:text-background-dark relative overflow-x-hidden">
 
-    <!-- Ambient Gradient Background -->
     <div class="fixed top-0 left-0 w-full h-[500px] bg-primary/5 blur-[120px] rounded-b-full pointer-events-none -z-10"></div>
-    <div class="fixed bottom-0 right-0 w-[500px] h-[500px] bg-primary/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+    <div class="fixed bottom-0 right-0 w-[500px] h-[500px] bg-signal/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+    <div class="fixed inset-0 circuit-bg pointer-events-none -z-20 opacity-40"></div>
 
-    <!-- Header / Navbar -->
-    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+    <!-- ============ NAVBAR ============ -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-background-dark/85 backdrop-blur-md border-b border-primary/10">
         <div class="max-w-[1100px] mx-auto px-4 md:px-10 py-4 flex items-center justify-between">
             <a href="#inicio" class="flex items-center gap-3 group">
                 <div class="w-8 h-8 text-primary transition-transform duration-300 group-hover:rotate-12">
@@ -80,17 +140,18 @@
                         <path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"/>
                     </svg>
                 </div>
-                <h2 class="text-white text-lg font-bold tracking-tight group-hover:text-primary transition-colors">
+                <h2 class="text-white text-lg font-display font-bold tracking-tight group-hover:text-primary transition-colors">
                     Jhoyce-z
                 </h2>
             </a>
 
-            <nav class="hidden md:flex items-center gap-8">
-                <a href="#inicio" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Inicio</a>
-                <a href="#acerca-de" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Acerca de</a>
-                <a href="#servicios" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Servicios</a>
-                <a href="#proyectos" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Proyectos</a>
-                <a href="#contacto" class="text-sm font-medium text-gray-300 hover:text-primary transition-colors">Contacto</a>
+            <nav class="hidden md:flex items-center gap-9">
+                <a href="#inicio" class="nav-link text-[15px] font-display font-medium text-gray-300 hover:text-white transition-colors">Inicio</a>
+                <a href="#acerca-de" class="nav-link text-[15px] font-display font-medium text-gray-300 hover:text-white transition-colors">Acerca de</a>
+                <a href="#servicios" class="nav-link text-[15px] font-display font-medium text-gray-300 hover:text-white transition-colors">Servicios</a>
+                <a href="#proyectos" class="nav-link text-[15px] font-display font-medium text-gray-300 hover:text-white transition-colors">Proyectos</a>
+                <a href="#ruta" class="nav-link text-[15px] font-display font-medium text-gray-300 hover:text-white transition-colors">Ruta</a>
+                <a href="#contacto" class="ml-2 px-4 py-2 text-sm font-display font-semibold text-background-dark bg-primary rounded-lg hover:bg-primary-hover transition-colors magnetic-btn">Contacto</a>
             </nav>
 
             <button id="menu-btn" class="md:hidden text-gray-300 hover:text-primary focus:outline-none">
@@ -100,76 +161,107 @@
         </div>
 
         <div id="mobile-menu" class="md:hidden absolute top-full left-0 w-full bg-background-card border-b border-primary/20 overflow-hidden transition-all duration-300 max-h-0 opacity-0">
-            <nav class="flex flex-col p-4">
+            <nav class="flex flex-col p-4 font-display font-medium text-[15px]">
                 <a href="#inicio" class="mobile-link py-3 px-4 text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg">Inicio</a>
                 <a href="#acerca-de" class="mobile-link py-3 px-4 text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg">Acerca de</a>
                 <a href="#servicios" class="mobile-link py-3 px-4 text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg">Servicios</a>
                 <a href="#proyectos" class="mobile-link py-3 px-4 text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg">Proyectos</a>
+                <a href="#ruta" class="mobile-link py-3 px-4 text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg">Ruta</a>
                 <a href="#contacto" class="mobile-link py-3 px-4 text-gray-300 hover:text-primary hover:bg-white/5 rounded-lg">Contacto</a>
             </nav>
         </div>
     </header>
 
     <main class="z-10 relative">
-        <!-- Hero Section -->
-        <section id="inicio" class="py-16 md:py-24 px-4 md:px-10 max-w-[1100px] mx-auto w-full animate-fade-in-up flex flex-col-reverse md:flex-row gap-12 items-center justify-between min-h-[90vh] pt-32">
+        <!-- ============ HERO ============ -->
+        <section id="inicio" class="relative py-16 md:py-24 px-4 md:px-10 max-w-[1100px] mx-auto w-full animate-fade-in-up flex flex-col-reverse md:flex-row gap-14 items-center justify-between min-h-[90vh] pt-32">
+            <canvas id="particle-canvas"></canvas>
+
             <div class="flex flex-col gap-6 flex-1 text-center md:text-left z-10">
                 <div class="space-y-4">
-                    <div class="inline-block px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary text-xs font-bold uppercase tracking-wider mb-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-primary/10 border border-primary/20 rounded-full text-primary text-xs font-mono uppercase tracking-wider mb-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary animate-blink-dot"></span>
                         Disponible para trabajar
                     </div>
-                    <h1 class="text-4xl md:text-6xl font-black leading-[1.1] tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">
+                    <h1 class="text-4xl md:text-6xl font-display font-bold leading-[1.1] tracking-tight text-white">
                         Juan Didy Solar Ccarhuas
                     </h1>
-                    <h2 class="text-xl md:text-2xl text-primary font-medium">
-                        Desarrollador Web Full Stack Junior
+                    <h2 class="text-xl md:text-2xl text-primary font-mono">
+                        &gt; Desarrollador Web Full Stack Junior
                     </h2>
                     <p class="text-gray-400 text-base md:text-lg leading-relaxed max-w-xl mx-auto md:mx-0">
-                        Estudiante de la carrera de Arquitectura de Plataformas y Servicios TIC, apasionado por el desarrollo web, bases de datos y la creación de soluciones tecnológicas modernas.
+                        💭 Estudiante de Arquitectura de Plataformas y Servicios TIC. Me enfoco en aprender tecnologías modernas para crear aplicaciones funcionales, limpias y escalables.
                     </p>
+
+                    <div class="connect-badges pt-2">
+                        <a href="https://github.com/Jsolar-dev" target="_blank" rel="noopener noreferrer" class="connect-badge">
+                            <span class="dot dot-github"></span> GitHub · jhoyce-z
+                        </a>
+                        <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="connect-badge">
+                            <span class="dot dot-whatsapp"></span> WhatsApp
+                        </a>
+                        <a href="mailto:contactozky@gmail.com" class="connect-badge">
+                            <span class="dot dot-email"></span> contactozky@gmail.com
+                        </a>
+                        <a href="assets/cv/cv.pdf" download class="connect-badge" style="border-color: rgba(255,180,84,0.3);">
+                            <span class="dot" style="background:#ffb454"></span> Descargar CV
+                        </a>
+                    </div>
                 </div>
-                
-                <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
-                    <a href="#contacto" class="flex items-center justify-center px-8 py-3 bg-primary text-background-dark font-bold rounded-lg shadow-[0_0_20px_rgba(13,242,105,0.3)] hover:shadow-[0_0_30px_rgba(13,242,105,0.5)] hover:scale-105 transition-all duration-300">
+
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-2">
+                    <a href="#contacto" class="magnetic-btn flex items-center justify-center px-8 py-3 bg-primary text-background-dark font-display font-bold rounded-lg shadow-[0_0_20px_rgba(46,255,143,0.3)] hover:shadow-[0_0_30px_rgba(46,255,143,0.5)] hover:scale-105 transition-all duration-300">
                         Contactar Ahora
                     </a>
-                    <a href="#proyectos" class="flex items-center justify-center px-8 py-3 border border-primary/30 text-primary font-bold rounded-lg hover:bg-primary/10 transition-all duration-300">
+                    <a href="#proyectos" class="magnetic-btn flex items-center justify-center px-8 py-3 border border-primary/30 text-primary font-display font-bold rounded-lg hover:bg-primary/10 transition-all duration-300">
                         Ver Proyectos
                     </a>
                 </div>
             </div>
 
-            <div class="relative w-64 h-64 md:w-96 md:h-96 flex-shrink-0 group">
-                <div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl animate-pulse-slow"></div>
-                <div class="relative w-full h-full rounded-full border-4 border-primary/30 overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
-                    <img src="static/img/perfil.jpg" alt="Juan Didy Solar Ccarhuas" class="w-full h-full object-cover">
+
+            <div class="relative w-72 md:w-80 flex-shrink-0">
+                <div class="absolute -inset-4 bg-primary/10 rounded-2xl blur-2xl animate-pulse-slow"></div>
+                <div class="relative bg-background-card border border-primary/20 rounded-2xl p-3 shadow-2xl">
+                    <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-primary/10">
+                        <span class="font-mono text-[10px] text-muted uppercase tracking-widest">Nodo · JDSC-01</span>
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary animate-blink-dot"></span>
+                            <span class="font-mono text-[10px] text-primary">ONLINE</span>
+                        </span>
+                    </div>
+                    <div class="w-full aspect-square rounded-xl overflow-hidden border border-primary/10">
+                        <img src="static/img/perfil.jpg" alt="Juan Didy Solar Ccarhuas" class="w-full h-full object-cover">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 mt-3 px-1">
+                        <div class="font-mono text-[10px] text-muted">UBIC: Puquio, PE 🇵🇪</div>
+                        <div class="font-mono text-[10px] text-muted text-right">ROL: Full Stack Jr</div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- About Section -->
+        <div class="trace-divider"></div>
+
+        <!-- ============ ACERCA DE ============ -->
         <section id="acerca-de" class="py-16 md:py-24 px-4 md:px-10 max-w-[1100px] mx-auto w-full animate-fade-in-up space-y-24">
             <div class="flex flex-col items-center gap-10">
-                <h2 class="text-4xl font-black text-white tracking-tight uppercase relative inline-block">
-                    Sobre Mí 
-                    <span class="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-16 h-1 bg-primary rounded-full"></span>
-                </h2>
-                
-                <!-- Terminal Component -->
-                <div class="w-full max-w-4xl mx-auto rounded-2xl overflow-hidden bg-[#1e1e1e] shadow-2xl border border-primary/10 transition-all duration-300">
-                    <div class="bg-[#2d2d2d] px-4 py-3 flex items-center gap-2 border-b border-gray-700">
+                <h2 class="text-4xl font-display font-bold text-white tracking-tight relative inline-block">Sobre Mí</h2>
+
+                <div class="w-full max-w-4xl mx-auto rounded-2xl overflow-hidden bg-[#0d1a13] shadow-2xl border border-primary/10 transition-all duration-300">
+                    <div class="bg-background-elevated px-4 py-3 flex items-center gap-2 border-b border-primary/10">
                         <div class="flex gap-2 mr-4">
-                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-red-500/80"></div>
+                            <div class="w-3 h-3 rounded-full bg-signal/80"></div>
+                            <div class="w-3 h-3 rounded-full bg-primary/80"></div>
                         </div>
                         <div class="flex-1 text-center pr-12">
                             <span class="text-gray-400 text-xs font-mono">bash — portfolio/jhoyce-z</span>
                         </div>
                     </div>
-                    <div class="p-6 md:p-8 font-mono text-sm md:text-base leading-relaxed bg-[#0c0c0c] min-h-[300px]">
-                        <div class="mb-4"><span class="text-red-500 font-bold">C:\portfolio\Juan-Didy</span></div>
-                        <div class="mb-4"><span class="text-primary font-bold">$ Hola, bienvenido a mi portafolio:</span></div>
+                    <div class="p-6 md:p-8 font-mono text-sm md:text-base leading-relaxed bg-[#0a1410] min-h-[300px]">
+                        <div class="mb-4"><span class="text-signal font-bold">C:\portfolio\Juan-Didy</span></div>
+                        <div class="mb-4"><span class="text-primary font-bold">$ cat sobre_mi.txt:</span></div>
                         <div class="text-gray-300 whitespace-pre-line">
                             <span id="typing-text"></span>
                             <span id="cursor" class="inline-block w-2 h-5 ml-1 bg-primary align-middle cursor-blink"></span>
@@ -178,93 +270,179 @@
                 </div>
             </div>
 
-            <!-- Skills Cards -->
+            <!-- 🧠 Tech Stack con skillicons.dev (igual que el README) -->
             <div class="flex flex-col items-center gap-12">
-                <h2 class="text-3xl font-black text-white tracking-tight uppercase relative inline-block text-center">
-                    Habilidades Tecnológicas
-                    <span class="block text-sm font-normal text-gray-400 mt-2 normal-case">Haz clic en cada tarjeta para rotarla o expandir detalles</span>
+                <h2 class="text-3xl font-display font-bold text-white tracking-tight relative inline-block text-center">
+                    🧠 Tech Stack
+                    <span class="block text-sm font-mono font-normal text-muted mt-2 normal-case">Las tecnologías en las que me estoy formando</span>
                 </h2>
-                
-                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 w-full">
-                    <!-- HTML5 -->
+
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-6 w-full max-w-4xl">
                     <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="html">
                         <div class="skill-logo w-full h-full flex items-center justify-center">
                             <img src="static/img/html.png" alt="HTML5" class="w-24 h-24 object-contain">
                         </div>
                         <div class="skill-content hidden text-center my-auto">
-                            <h3 class="text-lg font-bold text-gray-800 mb-1">HTML5</h3>
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">HTML5</h3>
                             <p class="text-xs text-gray-600">Estructuración semántica en Django. Creación de interfaces web estructuradas y accesibles.</p>
                         </div>
-                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">+</button>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
                     </div>
 
-                    <!-- CSS3 -->
                     <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="css">
                         <div class="skill-logo w-full h-full flex items-center justify-center">
                             <img src="static/img/css.png" alt="CSS3" class="w-24 h-24 object-contain">
                         </div>
                         <div class="skill-content hidden text-center my-auto">
-                            <h3 class="text-lg font-bold text-gray-800 mb-1">CSS3</h3>
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">CSS3</h3>
                             <p class="text-xs text-gray-600">Diseño responsivo con Tailwind CSS y Vanilla CSS. Animaciones y layouts adaptables.</p>
                         </div>
-                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">+</button>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
                     </div>
 
-                    <!-- JavaScript -->
                     <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="js">
                         <div class="skill-logo w-full h-full flex items-center justify-center">
                             <img src="static/img/js.jpeg" alt="JavaScript" class="w-24 h-24 object-contain">
                         </div>
                         <div class="skill-content hidden text-center my-auto">
-                            <h3 class="text-lg font-bold text-gray-800 mb-1">JavaScript</h3>
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">JavaScript</h3>
                             <p class="text-xs text-gray-600">Validaciones en tiempo real, manipulación del DOM y consumo de APIs de forma asíncrona.</p>
                         </div>
-                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">+</button>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
                     </div>
 
-                    <!-- Python -->
                     <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="python">
                         <div class="skill-logo w-full h-full flex items-center justify-center">
                             <img src="static/img/python.jpeg" alt="Python" class="w-24 h-24 object-contain">
                         </div>
                         <div class="skill-content hidden text-center my-auto">
-                            <h3 class="text-lg font-bold text-gray-800 mb-1">Python</h3>
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">Python</h3>
                             <p class="text-xs text-gray-600">Lógica de negocio en el backend con Django. Automatización y estructuración de datos.</p>
                         </div>
-                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">+</button>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
                     </div>
 
-                    <!-- MySQL -->
                     <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="mysql">
                         <div class="skill-logo w-full h-full flex items-center justify-center">
                             <img src="static/img/mysql.png" alt="MySQL" class="w-24 h-24 object-contain">
                         </div>
                         <div class="skill-content hidden text-center my-auto">
-                            <h3 class="text-lg font-bold text-gray-800 mb-1">MySQL</h3>
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">MySQL</h3>
                             <p class="text-xs text-gray-600">Modelado y gestión de bases de datos relacionales, consultas complejas e integridad de datos.</p>
                         </div>
-                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">+</button>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
                     </div>
 
-                    <!-- Docker -->
                     <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="docker">
                         <div class="skill-logo w-full h-full flex items-center justify-center">
                             <img src="static/img/docker.png" alt="Docker" class="w-24 h-24 object-contain">
                         </div>
                         <div class="skill-content hidden text-center my-auto">
-                            <h3 class="text-lg font-bold text-gray-800 mb-1">Docker</h3>
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">Docker</h3>
                             <p class="text-xs text-gray-600">Contenedores para aislar entornos de desarrollo y simplificar despliegues.</p>
                         </div>
-                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary font-bold">+</button>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
+                    </div>
+
+                    <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="git">
+                        <div class="skill-logo w-full h-full flex items-center justify-center">
+                            <div class="w-24 h-24 rounded-xl bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center text-white font-display font-bold text-3xl">G</div>
+                        </div>
+                        <div class="skill-content hidden text-center my-auto">
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">Git</h3>
+                            <p class="text-xs text-gray-600">Control de versiones y colaboración en equipo.</p>
+                        </div>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
+                    </div>
+
+                    <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="android">
+                        <div class="skill-logo w-full h-full flex items-center justify-center">
+                            <div class="w-24 h-24 rounded-xl bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center text-white font-display font-bold text-3xl">AS</div>
+                        </div>
+                        <div class="skill-content hidden text-center my-auto">
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">Android Studio</h3>
+                            <p class="text-xs text-gray-600">Maquetación y desarrollo móvil.</p>
+                        </div>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
+                    </div>
+
+                    <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="corel">
+                        <div class="skill-logo w-full h-full flex items-center justify-center">
+                            <div class="w-24 h-24 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white font-display font-bold text-3xl">C</div>
+                        </div>
+                        <div class="skill-content hidden text-center my-auto">
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">CorelDRAW</h3>
+                            <p class="text-xs text-gray-600">Diseño vectorial.</p>
+                        </div>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
+                    </div>
+
+                    <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="sketchup">
+                        <div class="skill-logo w-full h-full flex items-center justify-center">
+                            <div class="w-24 h-24 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-display font-bold text-3xl">SU</div>
+                        </div>
+                        <div class="skill-content hidden text-center my-auto">
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">SketchUp</h3>
+                            <p class="text-xs text-gray-600">Modelado y diseño 3D.</p>
+                        </div>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ✅ HERRAMIENTAS DE SOPORTE TÉCNICO RESTAURADAS -->
+            <div class="flex flex-col items-center gap-10">
+                <h2 class="text-3xl font-display font-bold text-white tracking-tight relative inline-block text-center">
+                    Herramientas de Soporte Técnico
+                    <span class="block text-sm font-mono font-normal text-muted mt-2 normal-case">Soporte remoto y redes, complementarias al desarrollo</span>
+                </h2>
+
+                <div class="grid grid-cols-2 gap-6 md:gap-8 max-w-xl w-full">
+                    <!-- ✅ AnyDesk -->
+                    <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="anydesk">
+                        <div class="skill-logo w-full h-full flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-20 h-20">
+                                <rect x="2" y="4" width="20" height="13" rx="2" stroke="#EF4B39" stroke-width="1.6"/>
+                                <path d="M8 21h8M12 17v4" stroke="#EF4B39" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M8 12.5 11 9.5 13 11.5 16 8.5" stroke="#EF4B39" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="16" cy="8.5" r="1.4" fill="#EF4B39"/>
+                            </svg>
+                        </div>
+                        <div class="skill-content hidden text-center my-auto">
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">AnyDesk</h3>
+                            <p class="text-xs text-gray-600">Soporte remoto y asistencia técnica en tiempo real para configuración y resolución de incidencias.</p>
+                        </div>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
+                    </div>
+
+                    <!-- ✅ Cisco Packet Tracer -->
+                    <div class="skill-card bg-white rounded-xl p-6 flex flex-col items-center justify-between aspect-square shadow-xl hover:-translate-y-2 transition-all duration-300 relative cursor-pointer" data-skill="packettracer">
+                        <div class="skill-logo w-full h-full flex items-center justify-center">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-20 h-20">
+                                <rect x="3" y="3" width="6" height="6" rx="1" stroke="#1BA0D7" stroke-width="1.6"/>
+                                <rect x="15" y="3" width="6" height="6" rx="1" stroke="#1BA0D7" stroke-width="1.6"/>
+                                <rect x="9" y="15" width="6" height="6" rx="1" stroke="#1BA0D7" stroke-width="1.6"/>
+                                <path d="M6 9v3a2 2 0 0 0 2 2h1M18 9v3a2 2 0 0 1-2 2h-1" stroke="#1BA0D7" stroke-width="1.6" stroke-linecap="round"/>
+                                <path d="M12 17v-1" stroke="#1BA0D7" stroke-width="1.6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="skill-content hidden text-center my-auto">
+                            <h3 class="text-lg font-display font-bold text-gray-800 mb-1">Cisco Packet Tracer</h3>
+                            <p class="text-xs text-gray-600 mb-2">Simulación y diseño de topologías de red: switches, routers y configuración básica.</p>
+                            <a href="https://www.netacad.com/es/learning-collections/cisco-packet-tracer?courseLang=es-XL" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block text-[11px] font-bold text-primary-hover uppercase tracking-wider hover:underline">Ver Packet Tracer &rarr;</a>
+                        </div>
+                        <button class="toggle-btn absolute bottom-3 right-3 w-7 h-7 bg-primary/20 rounded-full flex items-center justify-center text-primary-hover font-bold">+</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Services Section -->
+        <div class="trace-divider"></div>
+
+        <!-- ============ SERVICIOS ============ -->
         <section id="servicios" class="py-16 md:py-24 px-4 md:px-10 max-w-[1100px] mx-auto w-full animate-fade-in-up">
             <div class="flex flex-col gap-4 mb-12">
-                <h2 class="text-3xl font-bold text-white">Servicios Especializados</h2>
+                <h2 class="text-3xl font-display font-bold text-white">Servicios Especializados</h2>
                 <p class="text-gray-400 max-w-2xl">
                     Soluciones tecnológicas integrales ajustadas a necesidades de desarrollo e infraestructura.
                 </p>
@@ -275,139 +453,276 @@
                     <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary text-primary group-hover:text-background-dark transition-colors duration-300">
                         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Instalación & Software</h3>
+                    <h3 class="text-xl font-display font-bold text-white mb-3">Instalación &amp; Software</h3>
                     <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                        Configuración de Sistemas Operativos, suites de ofimática y software especializado como CorelDRAW o SketchUp.
+                        Configuración de Sistemas Operativos, suites de ofimática y software como CorelDRAW o SketchUp.
                     </p>
-                    <span class="text-primary text-xs font-bold uppercase tracking-wider flex items-center gap-1 group-hover:underline">
-                        Solicitar Servicio &rarr;
-                    </span>
+                    <span class="text-primary text-xs font-mono uppercase tracking-wider flex items-center gap-1 group-hover:underline">Solicitar Servicio &rarr;</span>
                 </div>
 
                 <div class="service-card cursor-pointer group p-8 bg-background-card rounded-2xl border border-primary/10 hover:border-primary/50 hover:scale-[1.02] transition-all duration-300 shadow-lg" data-service="Redes de Telecomunicación">
                     <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary text-primary group-hover:text-background-dark transition-colors duration-300">
                         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="6" height="6" x="16" y="16" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="9" y="2" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Redes & Telecomunicaciones</h3>
+                    <h3 class="text-xl font-display font-bold text-white mb-3">Redes &amp; Telecomunicaciones</h3>
                     <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                        Estructuración e instalación de cableado UTP/RJ45, fibra óptica, conectividad y servicios de red local.
+                        Instalación de cableado UTP/RJ45, fibra óptica, soporte remoto con AnyDesk y simulación con Cisco Packet Tracer.
                     </p>
-                    <span class="text-primary text-xs font-bold uppercase tracking-wider flex items-center gap-1 group-hover:underline">
-                        Solicitar Servicio &rarr;
-                    </span>
+                    <span class="text-primary text-xs font-mono uppercase tracking-wider flex items-center gap-1 group-hover:underline">Solicitar Servicio &rarr;</span>
                 </div>
 
                 <div class="service-card cursor-pointer group p-8 bg-background-card rounded-2xl border border-primary/10 hover:border-primary/50 hover:scale-[1.02] transition-all duration-300 shadow-lg" data-service="Desarrollo Web">
                     <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary text-primary group-hover:text-background-dark transition-colors duration-300">
                         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-3">Desarrollo Web & Sistemas</h3>
+                    <h3 class="text-xl font-display font-bold text-white mb-3">Desarrollo Web &amp; Sistemas</h3>
                     <p class="text-gray-400 text-sm leading-relaxed mb-4">
-                        Creación de Landing Pages adaptables, plataformas dinámicas con Django y arquitectura de base de datos MySQL.
+                        Landing Pages adaptables, plataformas dinámicas con Django y arquitectura de base de datos MySQL.
                     </p>
-                    <span class="text-primary text-xs font-bold uppercase tracking-wider flex items-center gap-1 group-hover:underline">
-                        Solicitar Servicio &rarr;
-                    </span>
+                    <span class="text-primary text-xs font-mono uppercase tracking-wider flex items-center gap-1 group-hover:underline">Solicitar Servicio &rarr;</span>
                 </div>
             </div>
         </section>
 
-        <!-- Projects Section -->
+        <div class="trace-divider"></div>
+
+        <!-- ============ PROYECTOS REALES ============ -->
         <section id="proyectos" class="py-16 md:py-24 px-4 md:px-10 max-w-[1100px] mx-auto w-full animate-fade-in-up space-y-8">
             <div class="flex flex-col gap-2">
-                <h2 class="text-3xl font-bold text-white">Proyectos Destacados</h2>
-                <p class="text-gray-400">Haz clic en cualquier proyecto para ver sus detalles técnicos.</p>
+                <h2 class="text-3xl font-display font-bold text-white">🏗 Proyectos Full Stack</h2>
+                <p class="text-gray-400">Repositorios estructurados con propósito técnico claro. Haz clic para ver los detalles.</p>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Project 1 -->
-                <div class="project-card group relative rounded-xl overflow-hidden border border-primary/10 bg-background-card hover:shadow-[0_0_30px_rgba(13,242,105,0.2)] transition-all duration-300 cursor-pointer"
-                     data-title="Sistema de Reportes Comunitarios"
-                     data-desc="Aplicación web para la gestión e incidencias vecinales en tiempo real. Construida para centralizar reportes ciudadanos con interfaz responsiva."
-                     data-tech="Python, Django, HTML5, CSS3, MySQL">
-                    <div class="aspect-video overflow-hidden relative">
-                        <img src="static/img/project3.jpg" alt="Sistema de Reportes Comunitarios" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                        <div class="absolute inset-0 bg-background-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <span class="px-5 py-2 border border-primary text-primary font-bold rounded-full bg-background-dark/80">Ver Detalles</span>
-                        </div>
-                    </div>
-                    <div class="p-6">
-                        <span class="text-primary text-xs font-bold uppercase tracking-wider">Desarrollo Web</span>
-                        <h3 class="text-white text-lg font-bold mt-2 group-hover:text-primary transition-colors">SISTEMA DE REPORTES COMUNITARIOS</h3>
-                    </div>
-                </div>
 
-                <!-- Project 2 -->
-                <div class="project-card group relative rounded-xl overflow-hidden border border-primary/10 bg-background-card hover:shadow-[0_0_30px_rgba(13,242,105,0.2)] transition-all duration-300 cursor-pointer"
-                     data-title="ARKIT SYSTEM"
-                     data-desc="Sistema de administración de inventarios y gestión interna diseñado para optimizar el control de componentes y servicios tecnológicos."
-                     data-tech="Django, JavaScript, HTML/CSS, Docker, MySQL">
-                    <div class="aspect-video overflow-hidden relative">
-                        <img src="static/img/project2.jpg" alt="ARKIT System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- CanchasGo -->
+                <a href="https://github.com/Jsolar-dev/canchasgo" target="_blank" rel="noopener noreferrer"
+                   class="project-card group relative rounded-xl overflow-hidden border border-primary/10 bg-background-card hover:shadow-[0_0_30px_rgba(46,255,143,0.2)] transition-all duration-300 cursor-pointer block"
+                   data-title="CanchasGo"
+                   data-desc="Plataforma web integral para la gestión y reserva de espacios deportivos en tiempo real, con control de horarios y tarifas."
+                   data-tech="Python, Django, MySQL, HTML/CSS"
+                   data-repo="https://github.com/Jsolar-dev/canchasgo">
+                    <div class="aspect-video overflow-hidden relative bg-gradient-to-br from-primary/20 to-signal/20 flex items-center justify-center">
+                        <span class="text-6xl">⚽</span>
                         <div class="absolute inset-0 bg-background-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <span class="px-5 py-2 border border-primary text-primary font-bold rounded-full bg-background-dark/80">Ver Detalles</span>
+                            <span class="px-5 py-2 border border-primary text-primary font-display font-bold rounded-full bg-background-dark/80">Ver en GitHub &rarr;</span>
                         </div>
                     </div>
                     <div class="p-6">
-                        <span class="text-primary text-xs font-bold uppercase tracking-wider">Sistema de Gestión</span>
-                        <h3 class="text-white text-lg font-bold mt-2 group-hover:text-primary transition-colors">ARKIT SYSTEM</h3>
+                        <span class="text-primary text-xs font-mono uppercase tracking-wider">Reservas deportivas</span>
+                        <h3 class="text-white text-lg font-display font-bold mt-2 group-hover:text-primary transition-colors">CanchasGo</h3>
+                        <p class="text-gray-400 text-sm mt-2 leading-relaxed">Gestión y reserva de espacios deportivos en tiempo real.</p>
                     </div>
-                </div>
+                </a>
 
-                <!-- Project 3 -->
-                <div class="project-card group relative rounded-xl overflow-hidden border border-primary/10 bg-background-card hover:shadow-[0_0_30px_rgba(13,242,105,0.2)] transition-all duration-300 cursor-pointer"
-                     data-title="SISGESA"
-                     data-desc="Plataforma de reservas e información operativa en arquitectura web con módulos interactivos para consultas en tiempo real."
-                     data-tech="JavaScript, Python, MySQL, Tailwind CSS">
-                    <div class="aspect-video overflow-hidden relative">
-                        <img src="static/img/project1.jpg" alt="SISGESA" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                <!-- Arkit System POS -->
+                <a href="https://github.com/Jsolar-dev/arkit-system-pos" target="_blank" rel="noopener noreferrer"
+                   class="project-card group relative rounded-xl overflow-hidden border border-primary/10 bg-background-card hover:shadow-[0_0_30px_rgba(46,255,143,0.2)] transition-all duration-300 cursor-pointer block"
+                   data-title="Arkit System (POS)"
+                   data-desc="Sistema de punto de venta optimizado para control transaccional, facturación y reportes de inventarios."
+                   data-tech="Django, JavaScript, CSS3, MySQL"
+                   data-repo="https://github.com/Jsolar-dev/arkit-system-pos">
+                    <div class="aspect-video overflow-hidden relative bg-gradient-to-br from-signal/20 to-primary/20 flex items-center justify-center">
+                        <span class="text-6xl">🛒</span>
                         <div class="absolute inset-0 bg-background-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                            <span class="px-5 py-2 border border-primary text-primary font-bold rounded-full bg-background-dark/80">Ver Detalles</span>
+                            <span class="px-5 py-2 border border-primary text-primary font-display font-bold rounded-full bg-background-dark/80">Ver en GitHub &rarr;</span>
                         </div>
                     </div>
                     <div class="p-6">
-                        <span class="text-primary text-xs font-bold uppercase tracking-wider">Plataforma Web</span>
-                        <h3 class="text-white text-lg font-bold mt-2 group-hover:text-primary transition-colors">SISGESA</h3>
+                        <span class="text-primary text-xs font-mono uppercase tracking-wider">Punto de venta</span>
+                        <h3 class="text-white text-lg font-display font-bold mt-2 group-hover:text-primary transition-colors">Arkit System (POS)</h3>
+                        <p class="text-gray-400 text-sm mt-2 leading-relaxed">Control transaccional, facturación e inventarios.</p>
                     </div>
+                </a>
+
+                <!-- SIGSESA -->
+                <a href="https://github.com/Jsolar-dev/sigsesa" target="_blank" rel="noopener noreferrer"
+                   class="project-card group relative rounded-xl overflow-hidden border border-primary/10 bg-background-card hover:shadow-[0_0_30px_rgba(46,255,143,0.2)] transition-all duration-300 cursor-pointer block"
+                   data-title="SIGSESA"
+                   data-desc="Sistema de gestión de inventarios y ventas con módulos interactivos."
+                   data-tech="Python, Django, MySQL, HTML/CSS"
+                   data-repo="https://github.com/Jsolar-dev/sigsesa">
+                    <div class="aspect-video overflow-hidden relative bg-gradient-to-br from-blue-500/20 to-primary/20 flex items-center justify-center">
+                        <span class="text-6xl">📦</span>
+                        <div class="absolute inset-0 bg-background-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="px-5 py-2 border border-primary text-primary font-display font-bold rounded-full bg-background-dark/80">Ver en GitHub &rarr;</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-primary text-xs font-mono uppercase tracking-wider">Gestión de inventarios</span>
+                        <h3 class="text-white text-lg font-display font-bold mt-2 group-hover:text-primary transition-colors">SIGSESA</h3>
+                        <p class="text-gray-400 text-sm mt-2 leading-relaxed">Gestión de inventarios y ventas.</p>
+                    </div>
+                </a>
+
+                <!-- Informes Comunitarios -->
+                <a href="https://github.com/Jsolar-dev/sistema-informes-comunitarios" target="_blank" rel="noopener noreferrer"
+                   class="project-card group relative rounded-xl overflow-hidden border border-primary/10 bg-background-card hover:shadow-[0_0_30px_rgba(46,255,143,0.2)] transition-all duration-300 cursor-pointer block"
+                   data-title="Sistema de Informes Comunitarios"
+                   data-desc="Aplicación web para reportar incidencias locales de manera centralizada."
+                   data-tech="Django, MySQL, Bootstrap"
+                   data-repo="https://github.com/Jsolar-dev/sistema-informes-comunitarios">
+                    <div class="aspect-video overflow-hidden relative bg-gradient-to-br from-yellow-500/20 to-primary/20 flex items-center justify-center">
+                        <span class="text-6xl">📋</span>
+                        <div class="absolute inset-0 bg-background-dark/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <span class="px-5 py-2 border border-primary text-primary font-display font-bold rounded-full bg-background-dark/80">Ver en GitHub &rarr;</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-primary text-xs font-mono uppercase tracking-wider">Incidencias locales</span>
+                        <h3 class="text-white text-lg font-display font-bold mt-2 group-hover:text-primary transition-colors">Sistema de Informes Comunitarios</h3>
+                        <p class="text-gray-400 text-sm mt-2 leading-relaxed">Reportes ciudadanos con interfaz responsiva.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Práctica -->
+            <div class="mt-10">
+                <h3 class="text-2xl font-display font-bold text-white mb-4">🧠 Práctica &amp; Aprendizaje</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="https://github.com/Jsolar-dev/practica-django-mysql" target="_blank" rel="noopener noreferrer" class="block p-5 bg-background-card rounded-xl border border-primary/10 hover:border-primary/50 transition-all hover:translate-y-[-2px]">
+                        <div class="flex items-center gap-3 mb-1">
+                            <span class="text-primary text-xl">🐍</span>
+                            <h4 class="text-white font-display font-bold">practica-django-mysql</h4>
+                        </div>
+                        <p class="text-gray-400 text-sm">Modelos, vistas y consultas.</p>
+                    </a>
+                    <a href="https://github.com/Jsolar-dev/practica-js-dom" target="_blank" rel="noopener noreferrer" class="block p-5 bg-background-card rounded-xl border border-primary/10 hover:border-primary/50 transition-all hover:translate-y-[-2px]">
+                        <div class="flex items-center gap-3 mb-1">
+                            <span class="text-signal text-xl">⚡</span>
+                            <h4 class="text-white font-display font-bold">practica-js-dom</h4>
+                        </div>
+                        <p class="text-gray-400 text-sm">Manipulación del DOM y APIs.</p>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
+        <div class="trace-divider"></div>
+
+        <!-- ============ ESTADÍSTICAS GITHUB ============ -->
+        <section class="py-16 md:py-24 px-4 md:px-10 max-w-[1100px] mx-auto w-full animate-fade-in-up space-y-8">
+            <div class="flex flex-col gap-2">
+                <h2 class="text-3xl font-display font-bold text-white">📊 Estadísticas de GitHub</h2>
+                <p class="text-gray-400">Mi actividad pública en <span class="text-primary font-mono">jhoyce-z</span>.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-4 bg-background-card rounded-2xl border border-primary/10">
+                    <img src="https://github-readme-stats.vercel.app/api?username=Jsolar-dev&show_icons=true&theme=react&hide_border=true&bg_color=0a1712&title_color=2eff8f&icon_color=2eff8f&text_color=c9d1d9" alt="GitHub Stats" class="w-full rounded-lg">
+                </div>
+                <div class="p-4 bg-background-card rounded-2xl border border-primary/10">
+                    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Jsolar-dev&layout=compact&theme=react&hide_border=true&bg_color=0a1712&title_color=2eff8f&text_color=c9d1d9" alt="Top Lenguajes" class="w-full rounded-lg">
+                </div>
+            </div>
+
+            <div class="p-4 bg-background-card rounded-2xl border border-primary/10">
+                <img src="https://streak-stats.demolab.com?user=Jsolar-dev&theme=react&hide_border=true&background=0a1712&ring=2eff8f&fire=ffb454&currStreakLabel=2eff8f" alt="Streak" class="w-full rounded-lg">
+            </div>
+        </section>
+
+        <div class="trace-divider"></div>
+
+        <!-- ============ RUTA DE APRENDIZAJE ============ -->
+        <section id="ruta" class="py-16 md:py-24 px-4 md:px-10 max-w-[1100px] mx-auto w-full animate-fade-in-up space-y-8">
+            <div class="flex flex-col gap-2">
+                <h2 class="text-3xl font-display font-bold text-white">📈 Ruta de Aprendizaje</h2>
+                <p class="text-gray-400">Mi progreso actual y los siguientes pasos que voy a dar.</p>
+            </div>
+
+            <div class="space-y-3 max-w-3xl">
+                <div class="flex items-center gap-4 p-4 bg-background-card rounded-xl border border-primary/30">
+                    <span class="text-2xl">✅</span>
+                    <span class="text-white font-display font-bold flex-1">HTML y CSS</span>
+                    <span class="text-xs font-mono text-primary">EN CURSO</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 bg-background-card rounded-xl border border-primary/30">
+                    <span class="text-2xl">✅</span>
+                    <span class="text-white font-display font-bold flex-1">JavaScript básico</span>
+                    <span class="text-xs font-mono text-primary">EN PROCESO DE APRENDIZAJE</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 bg-background-card rounded-xl border border-primary/30">
+                    <span class="text-2xl">✅</span>
+                    <span class="text-white font-display font-bold flex-1">Python básico</span>
+                    <span class="text-xs font-mono text-primary">EN PROCESO DE APRENDIZAJE</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 bg-background-card rounded-xl border border-primary/30">
+                    <span class="text-2xl">✅</span>
+                    <span class="text-white font-display font-bold flex-1">Django (modelos y vistas)</span>
+                    <span class="text-xs font-mono text-primary">PROCESO DE APRENDIZAJE</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 bg-background-card rounded-xl border border-signal/30 animate-pulse-slow">
+                    <span class="text-2xl">🔄</span>
+                    <span class="text-white font-display font-bold flex-1">MySQL aprendiendo</span>
+                    <span class="text-xs font-mono text-signal">EN CURSO</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 bg-background-card rounded-xl border border-signal/30 animate-pulse-slow">
+                    <span class="text-2xl">🔄</span>
+                    <span class="text-white font-display font-bold flex-1">Docker básico</span>
+                    <span class="text-xs font-mono text-signal">EN CURSO</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 bg-background-card rounded-xl border border-signal/30 animate-pulse-slow">
+                    <span class="text-2xl">🔄</span>
+                    <span class="text-white font-display font-bold flex-1">Android Studio (maquetación móvil)</span>
+                    <span class="text-xs font-mono text-signal">EN CURSO</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 bg-background-card rounded-xl border border-gray-700 opacity-70">
+                    <span class="text-2xl">⏳</span>
+                    <span class="text-white font-display font-bold flex-1">React / Next.js</span>
+                    <span class="text-xs font-mono text-gray-500">PRÓXIMO</span>
+                </div>
+                <div class="flex items-center gap-4 p-4 bg-background-card rounded-xl border border-gray-700 opacity-70">
+                    <span class="text-2xl">⏳</span>
+                    <span class="text-white font-display font-bold flex-1">Testing y buenas prácticas</span>
+                    <span class="text-xs font-mono text-gray-500">PRÓXIMO</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="trace-divider"></div>
+
+        <!-- ============ CONTACTO ============ -->
         <section id="contacto" class="py-16 md:py-24 px-4 md:px-10 max-w-[1100px] mx-auto w-full animate-fade-in-up pb-20">
             <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
                 <div class="space-y-6">
-                    <h2 class="text-3xl font-bold text-white">Ponte en Contacto</h2>
+                    <h2 class="text-3xl font-display font-bold text-white">📬 Ponte en Contacto</h2>
                     <p class="text-gray-400 leading-relaxed">
                         ¿Tienes una propuesta laboral o necesitas asesoría técnica? Envía un mensaje y me pondré en contacto contigo a la brevedad.
                     </p>
                     <div class="space-y-4 pt-2">
+                        <a href="mailto:contactozky@gmail.com" class="flex items-center gap-4 text-gray-300 hover:text-primary transition-colors">
+                            <span class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold">📧</span>
+                            <span class="font-mono text-sm">contactozky@gmail.com</span>
+                        </a>
+                        <a href="https://github.com/Jsolar-dev" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 text-gray-300 hover:text-primary transition-colors">
+                            <span class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold">🐙</span>
+                            <span class="font-mono text-sm">github.com/jhoyce-z</span>
+                        </a>
                         <div class="flex items-center gap-4 text-gray-300">
-                            <span class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold">📍</span>
-                            <span>Puquio</span>
+                            <span class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold">🌍</span>
+                            <span>Puquio, Perú 🇵🇪</span>
                         </div>
-                        <div class="flex items-center gap-4 text-gray-300">
-                            <span class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary font-bold">💻</span>
-                            <span>Desarrollo Web & Servicios TIC</span>
-                        </div>
+                    </div>
+
+                    <!-- Visitas al perfil -->
+                    <div class="pt-4">
+                        <img src="https://komarev.com/ghpvc/?username=Jsolar-dev&style=for-the-badge&color=2eff8f" alt="Visitas al perfil" class="h-7">
                     </div>
                 </div>
 
-                <!-- Contact Form -->
                 <form id="contact-form" class="space-y-4 bg-background-card p-8 rounded-2xl border border-primary/10 shadow-xl">
                     <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-1">Nombre Completo</label>
+                        <label class="block text-sm font-mono text-gray-300 mb-1">Nombre Completo</label>
                         <input type="text" id="form-name" required placeholder="Tu nombre" class="w-full px-4 py-3 bg-background-dark border border-primary/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-1">Asunto / Servicio</label>
+                        <label class="block text-sm font-mono text-gray-300 mb-1">Asunto / Servicio</label>
                         <input type="text" id="form-subject" required placeholder="Ej. Consulta por Desarrollo Web" class="w-full px-4 py-3 bg-background-dark border border-primary/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-1">Mensaje</label>
+                        <label class="block text-sm font-mono text-gray-300 mb-1">Mensaje</label>
                         <textarea id="form-message" rows="4" required placeholder="Escribe tu mensaje..." class="w-full px-4 py-3 bg-background-dark border border-primary/20 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
                     </div>
-                    <button type="submit" class="w-full py-3 bg-primary text-background-dark font-bold rounded-lg hover:bg-primary-hover transition-colors shadow-[0_0_15px_rgba(13,242,105,0.2)]">
+                    <button type="submit" class="magnetic-btn w-full py-3 bg-primary text-background-dark font-display font-bold rounded-lg hover:bg-primary-hover transition-colors shadow-[0_0_15px_rgba(46,255,143,0.2)]">
                         Enviar Mensaje
                     </button>
                 </form>
@@ -415,54 +730,49 @@
         </section>
     </main>
 
-    <!-- Modal Element for Projects -->
+    <!-- Modal -->
     <div id="project-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-background-card border border-primary/30 rounded-2xl p-6 md:p-8 max-w-lg w-full relative space-y-4">
             <button id="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl font-bold">&times;</button>
-            <h3 id="modal-title" class="text-2xl font-bold text-primary"></h3>
+            <h3 id="modal-title" class="text-2xl font-display font-bold text-primary"></h3>
             <p id="modal-desc" class="text-gray-300 text-sm leading-relaxed"></p>
             <div class="pt-2">
-                <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Tecnologías Utilizadas:</span>
+                <span class="block text-xs font-mono font-bold text-gray-400 uppercase tracking-wider mb-1">Tecnologías:</span>
                 <p id="modal-tech" class="text-primary font-mono text-sm"></p>
             </div>
+            <a id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 px-5 py-2 bg-primary text-background-dark font-display font-bold rounded-lg hover:bg-primary-hover transition-colors">
+                Ver repositorio en GitHub &rarr;
+            </a>
         </div>
     </div>
 
-    <!-- Footer según Imagen -->
+    <!-- Footer -->
     <footer class="border-t border-primary/10 bg-background-dark py-10 px-4 md:px-10">
         <div class="max-w-[1100px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <!-- Izquierda: Nombre y Derechos -->
             <div class="space-y-1 text-center md:text-left">
-                <h3 class="text-white text-xl font-bold tracking-tight">Jhoyce-z</h3>
-                <p class="text-gray-400 text-sm">©2026 Todos los derechos reservados.</p>
+                <h3 class="text-white text-xl font-display font-bold tracking-tight">Jhoyce-z</h3>
+                <p class="text-gray-400 text-sm font-mono">© 2026 Juan Didy Solar Ccarhuas · Licencia MIT</p>
+                <p class="text-gray-500 text-xs">⭐ Gracias por visitar mi portafolio — ¡toda sugerencia es bienvenida!</p>
             </div>
 
-            <!-- Derecha: Iconos Interactivos -->
             <div class="flex items-center gap-6 text-gray-400">
-                <!-- GitHub -->
-                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-all duration-300 hover:scale-110 p-1" title="GitHub">
+                <a href="https://github.com/jhoyce-z" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-all duration-300 hover:scale-110 p-1" title="GitHub">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                 </a>
-
-                <!-- LinkedIn -->
                 <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-all duration-300 hover:scale-110 p-1" title="LinkedIn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
                 </a>
-
-                <!-- Web / Portafolio -->
-                <a href="https://jhoyce-z.com" target="_blank" rel="noopener noreferrer" class="hover:text-primary transition-all duration-300 hover:scale-110 p-1" title="Sitio Web">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <a href="mailto:contactozky@gmail.com" class="hover:text-primary transition-all duration-300 hover:scale-110 p-1" title="Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 </a>
             </div>
         </div>
     </footer>
 
-    <!-- Interactive Scripts -->
+    <!-- ============ SCRIPT ORIGINAL ============ -->
     <script>
-        // Terminal Animation Script
         document.addEventListener('DOMContentLoaded', () => {
-            const text = `
-Hola, soy Juan Didy Solar Ccarhuas 👋
+            const text = `Hola, soy Juan Didy Solar Ccarhuas 👋
 
 Estudiante de Arquitectura de Plataformas
 y Servicios TIC.
@@ -470,26 +780,39 @@ y Servicios TIC.
 Apasionado por el desarrollo web,
 bases de datos y tecnologías modernas.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-> Tecnologías:
+> Tecnologías que estoy aprendiendo:
 
-✔ HTML, CSS y JavaScript
+✔ HTML5, CSS3 y JavaScript
 ✔ Python y Django
-✔ MySQL y Docker
-✔ Redes
+✔ MySQL
+✔ Git y GitHub
+✔ Docker (nivel básico)
+✔ Android Studio
+✔ Redes y Cableado UTP/RJ45
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 > Perfil:
 
-Desarrollador Junior enfocado
-en crear soluciones funcionales,
-modernas y escalables.
+Estudiante de Desarrollo Web
+en constante aprendizaje.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━
+Me gusta crear interfaces limpias,
+aprender nuevas tecnologías y desarrollar
+proyectos que me permitan mejorar
+mis habilidades como programador.
 
-$ Gracias por visitar mi portafolio 🚀`;
+Actualmente continúo fortaleciendo
+mis conocimientos en Frontend,
+Backend y Bases de Datos.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+$ Puquio, Perú 🇵🇪
+$ contactozky@gmail.com
+$ ¡Gracias por visitar mi portafolio! 🚀`;
 
             const typingText = document.getElementById('typing-text');
             let index = 0;
@@ -504,7 +827,6 @@ $ Gracias por visitar mi portafolio 🚀`;
             typeEffect();
         });
 
-        // Mobile Menu Navigation Toggle
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         const menuIcon = document.getElementById('menu-icon');
@@ -534,53 +856,54 @@ $ Gracias por visitar mi portafolio 🚀`;
             });
         });
 
-        // Clickable Skill Cards
         document.querySelectorAll('.skill-card').forEach(card => {
-            card.addEventListener('click', () => {
-                card.classList.toggle('active');
-            });
+            card.addEventListener('click', () => card.classList.toggle('active'));
         });
 
-        // Clickable Project Cards (Modal Integration)
         const modal = document.getElementById('project-modal');
         const modalTitle = document.getElementById('modal-title');
         const modalDesc = document.getElementById('modal-desc');
         const modalTech = document.getElementById('modal-tech');
+        const modalRepo = document.getElementById('modal-repo');
         const closeModal = document.getElementById('close-modal');
 
         document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('click', () => {
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
                 modalTitle.textContent = card.dataset.title;
                 modalDesc.textContent = card.dataset.desc;
                 modalTech.textContent = card.dataset.tech;
+                modalRepo.href = card.dataset.repo || '#';
                 modal.classList.remove('hidden');
             });
         });
 
-        closeModal.addEventListener('click', () => {
-            modal.classList.add('hidden');
-        });
+        closeModal.addEventListener('click', () => modal.classList.add('hidden'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
 
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) modal.classList.add('hidden');
-        });
-
-        // Clickable Service Cards (Auto-fills subject in contact form)
         document.querySelectorAll('.service-card').forEach(card => {
             card.addEventListener('click', () => {
-                const serviceName = card.dataset.service;
-                const subjectInput = document.getElementById('form-subject');
-                subjectInput.value = `Consulta sobre: ${serviceName}`;
+                document.getElementById('form-subject').value = `Consulta sobre: ${card.dataset.service}`;
                 document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
             });
         });
 
-        // Contact Form Feedback Handler
         document.getElementById('contact-form').addEventListener('submit', (e) => {
             e.preventDefault();
             alert('¡Gracias por tu mensaje! Me pondré en contacto contigo pronto.');
             e.target.reset();
         });
     </script>
+
+    <!-- 🔌 Módulos de mejoras -->
+    <script src="js/main.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/three-background.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/terminal.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/stats.js"></script>
+    <script src="js/timeline.js"></script>
 </body>
 </html>
