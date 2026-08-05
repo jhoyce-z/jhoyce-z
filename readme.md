@@ -7,7 +7,7 @@
 ## 🌐 Conecta Conmigo
 
 <p>
-  <a href="https://github.com/jhoyce-z"><img src="https://img.shields.io/badge/GitHub-jhoyce--z-181717?style=for-the-badge&logo=github" /></a>
+  <a href="https://github.com/jhoyce-z"><img src="https://img.shields.io/badge/GitHub-jhoyce--z-181818?style=for-the-badge&logo=github" /></a>
   <a href="https://linkedin.com/"><img src="https://img.shields.io/badge/LinkedIn-Perfil_Profesional-0A66C2?style=for-the-badge&logo=linkedin" /></a>
   <a href="#"><img src="https://img.shields.io/badge/Portafolio-Sitio_Web-2EFF8F?style=for-the-badge&logo=vercel&logoColor=black" /></a>
 </p>
@@ -105,16 +105,15 @@ Repositorios estructurados con propósito técnico claro.
 
 ## 🧠 Práctica & Aprendizaje
 
-- [`practica-django-mysql`](https://github.com/jhoyce-z/practica-django-mysql) — modelos, vistas y consultas
-- [`practica-js-dom`](https://github.com/jhoyce-z/practica-js-dom) — manipulación del DOM y APIs
+- [`curso_html`](https://github.com/jhoyce-z/curso-html) 
+- [`mi_proyecto`](https://github.com/jhoyce-z/mi_proyecto) 
 
 ---
 
 ## 🧩 Portafolio
 
-- [`mi-portafolio`](https://github.com/jhoyce-z/mi-portafolio) — sitio personal en HTML5, CSS3 y JS puro
+- [`jhoyce-z`](https://github.com/jhoyce-z/jhoyce-z) — sitio personal en HTML5, CSS3 y JS puro
 
-> ⚠️ Actualiza los nombres/links de arriba con los de tus repos reales en GitHub.
 
 ---
 
