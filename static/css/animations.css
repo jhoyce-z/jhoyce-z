@@ -1,0 +1,102 @@
+/* ==========================================================
+   LOADER - Pantalla de carga tipo boot
+   ========================================================== */
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #0a1712;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  font-family: 'JetBrains Mono', monospace;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.loader-logo span {
+  color: #2eff8f;
+}
+
+.boot-text {
+  width: 90%;
+  max-width: 600px;
+  min-height: 200px;
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+.boot-text div {
+  opacity: 0;
+  animation: fadeInLine 0.3s ease forwards;
+}
+
+.boot-text .info {
+  color: #7fa392;
+}
+
+.boot-text .success {
+  color: #2eff8f;
+}
+
+.boot-text .warning {
+  color: #ffb454;
+}
+
+.loader-bar {
+  width: 90%;
+  max-width: 600px;
+  height: 3px;
+  background: #16301f;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #2eff8f, #22d976);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 10px rgba(46, 255, 143, 0.5);
+}
+
+@keyframes fadeInLine {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .loader-logo {
+    font-size: 2rem;
+  }
+  
+  .boot-text {
+    font-size: 0.75rem;
+  }
+}

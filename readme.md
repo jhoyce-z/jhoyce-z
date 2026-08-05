@@ -7,7 +7,7 @@
 ## 🌐 Conecta Conmigo
 
 <p>
-  <a href="https://github.com/jhoyce-z"><img src="https://img.shields.io/badge/GitHub-jhoyce-z-181717?style=for-the-badge&logo=github" /></a>
+  <a href="https://github.com/jhoyce-z"><img src="https://img.shields.io/badge/GitHub-jhoyce--z-181717?style=for-the-badge&logo=github" /></a>
   <a href="https://linkedin.com/"><img src="https://img.shields.io/badge/LinkedIn-Perfil_Profesional-0A66C2?style=for-the-badge&logo=linkedin" /></a>
   <a href="#"><img src="https://img.shields.io/badge/Portafolio-Sitio_Web-2EFF8F?style=for-the-badge&logo=vercel&logoColor=black" /></a>
 </p>
@@ -120,19 +120,19 @@ Repositorios estructurados con propósito técnico claro.
 
 # 📊 Estadísticas de GitHub
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=Jsolar-dev&show_icons=true&theme=react&hide_border=true&bg_color=0a1712&title_color=2eff8f&icon_color=2eff8f&text_color=c9d1d9" /> <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Jsolar-dev&layout=compact&theme=react&hide_border=true&bg_color=0a1712&title_color=2eff8f&text_color=c9d1d9" />
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=jhoyce-z&show_icons=true&theme=react&hide_border=true&bg_color=0a1712&title_color=2eff8f&icon_color=2eff8f&text_color=c9d1d9" /> <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jhoyce-z&layout=compact&theme=react&hide_border=true&bg_color=0a1712&title_color=2eff8f&text_color=c9d1d9" />
 
 ---
 
 # 🔥 Racha de Contribuciones
 
-<img src="https://streak-stats.demolab.com?user=Jsolar-dev&theme=react&hide_border=true&background=0a1712&ring=2eff8f&fire=ffb454&currStreakLabel=2eff8f" alt="streak stats" />
+<img src="https://streak-stats.demolab.com?user=jhoyce-z&theme=react&hide_border=true&background=0a1712&ring=2eff8f&fire=ffb454&currStreakLabel=2eff8f" alt="streak stats" />
 
 ---
 
 # 👀 Visitas al Perfil
 
-<img src="https://komarev.com/ghpvc/?username=Jsolar-dev&style=for-the-badge&color=2eff8f" />
+<img src="https://komarev.com/ghpvc/?username=jhoyce-z&style=for-the-badge&color=2eff8f" />
 
 ---
 
@@ -192,7 +192,7 @@ No requiere instalación de dependencias, es un sitio **100% estático**.
 ### 1️⃣ Clona el repositorio
 
 ```bash
-git clone https://github.com/Jsolar-dev/mi-portafolio.git
+git clone https://github.com/jhoyce-z/mi-portafolio.git
 ```
 
 ### 2️⃣ Entra al proyecto

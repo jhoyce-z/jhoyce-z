@@ -58,27 +58,119 @@ button:hover {
   transition: all 0.2s ease-in-out;
 }
 
-/* Punto indicador de WhatsApp con brillo unificado */
+/* Punto indicador de WhatsApp con brillo */
 .dot-whatsapp {
-  background-color: #25D366; /* Verde oficial de WhatsApp */
-  box-shadow: 0 0 8px rgba(37, 211, 102, 0.8); /* Brillo neón balanceado */
+  background-color: #25D366;
+  box-shadow: 0 0 8px rgba(37, 211, 102, 0.8);
   display: inline-block;
-  width: 7px;  /* Tamaño estandarizado con los otros puntos */
+  width: 7px;
   height: 7px; 
   border-radius: 50%;
-  margin-right: 8px; /* Separa el punto del texto de forma limpia */
+  margin-right: 8px;
 }
 
-/* Comportamiento hover unificado para el botón de WhatsApp */
-.connect-badge-whatsapp:hover {
+/* 🔧 Hover específico SOLO para WhatsApp */
+.connect-badge.connect-badge-whatsapp:hover {
   border-color: #25D366 !important;
   color: #25D366 !important;
   background-color: rgba(37, 211, 102, 0.05) !important;
   text-shadow: 0 0 5px rgba(37, 211, 102, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.2);
 }
 
-/* Mantiene el hover general para el resto de tus redes */
-.connect-badge:hover {
-  border-color: #25D366 !important;
-  color: #25D366 !important;
+/* 🔧 Hover específico para GitHub */
+.connect-badge.connect-badge-github:hover {
+  border-color: #fff !important;
+  color: #fff !important;
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.1);
+}
+
+/* 🔧 Hover específico para Email */
+.connect-badge.connect-badge-email:hover {
+  border-color: #ffb454 !important;
+  color: #ffb454 !important;
+  background-color: rgba(255, 180, 84, 0.05) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(255, 180, 84, 0.2);
+}
+
+/* 🔧 Hover específico para CV */
+.connect-badge.connect-badge-cv:hover {
+  border-color: #ffb454 !important;
+  color: #ffb454 !important;
+  background-color: rgba(255, 180, 84, 0.05) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(255, 180, 84, 0.2);
+}
+
+/* ==========================================
+   LOADER — pantalla de carga tipo boot de terminal
+   ========================================== */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #0a1712;
+  color: #e5e7eb;
+  font-family: 'JetBrains Mono', monospace;
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+
+#loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#loading-screen .loader-logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+#loading-screen .loader-logo span {
+  color: #2eff8f;
+}
+
+#loading-screen .boot-text {
+  width: min(420px, 85vw);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 160px;
+}
+
+#loading-screen .boot-text .info {
+  color: #7fa392;
+}
+
+#loading-screen .boot-text .success {
+  color: #2eff8f;
+}
+
+#loading-screen .boot-text .warning {
+  color: #ffb454;
+}
+
+#loading-screen .loader-bar {
+  width: min(420px, 85vw);
+  height: 4px;
+  background: #16301f;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#loading-screen .loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #2eff8f;
+  transition: width 0.25s ease;
 }
